@@ -1,0 +1,52 @@
+/* Page background */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: #f0f8ff;
+}
+
+/* Header */
+header {
+    background-color: #333;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+/* Layout */
+main {
+    padding: 20px;
+}
+
+/* Media box styling */
+.media-box {
+    background: white;
+    padding: 20px;
+    margin: 20px auto;
+    width: 60%;
+    border: 2px solid #ccc;
+    border-radius: 10px;
+}
+
+/* Headings */
+h2 {
+    color: #333;
+}
+
+/* Audio & Video styling */
+audio, video {
+    display: block;
+    margin-top: 10px;
+    width: 100%;
+    border: 1px solid #000;
+    padding: 5px;
+    background: #fafafa;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    background: #333;
+    color: white;
+    padding: 10px;
+}
