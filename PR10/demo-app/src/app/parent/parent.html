@@ -1,0 +1,11 @@
+<h2>Parent Component</h2>
+
+<!-- Interpolation -->
+<p>{{ message }}</p>
+
+<!-- Property Binding -->
+<app-child [childMessage]="message"></app-child>
+
+<!-- Event Binding -->
+<button (click)="increaseCount()">Click Me</button>
+<p>Button clicked: {{ count }} times</p>

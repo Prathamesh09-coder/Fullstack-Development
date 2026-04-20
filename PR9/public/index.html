@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CRUD App</title>
+</head>
+<body>
+    <h1>Simple CRUD App</h1>
+
+    <input type="text" id="name" placeholder="Enter Name">
+    <input type="number" id="age" placeholder="Enter Age">
+    <button onclick="addUser()">Add User</button>
+
+    <h2>Users List</h2>
+    <ul id="list"></ul>
+
+<script>
+const API = "http://localhost:3000/users";
+
+// CREATE
+async function addUser() {
+    const name = document.getElementById("name").value;
+    const age = document.getElementById("age").value;
+
+    await fetch(API, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, age })
+    });
+
+    loadUsers();
+}
+
+// READ
+async function loadUsers() {
+    const res = await fetch(API);
+    const users = await res.json();
+
+    const list = document.getElementById("list");
+    list.innerHTML = "";
+
+    users.forEach(user => {
+        list.innerHTML += `
+            <li>
+                ${user.name} (${user.age})
+                <button onclick="deleteUser('${user._id}')">Delete</button>
+            </li>
+        `;
+    });
+}
+
+// DELETE
+async function deleteUser(id) {
+    await fetch(API + "/" + id, { method: "DELETE" });
+    loadUsers();
+}
+
+// Initial load
+loadUsers();
+</script>
+</body>
+</html>
