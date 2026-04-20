@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>jQuery Interactive Demo</title>
+    
+    <!-- jQuery CDN -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f4f4f4;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        .box {
+            width: 200px;
+            height: 100px;
+            background-color: #4CAF50;
+            margin: 20px auto;
+            line-height: 100px;
+            color: white;
+            font-weight: bold;
+            border-radius: 8px;
+        }
+
+        button {
+            margin: 5px;
+            padding: 10px 15px;
+            border: none;
+            background-color: #333;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #555;
+        }
+
+        #dynamicArea {
+            margin-top: 20px;
+        }
+
+        .hoverEffect {
+            padding: 10px;
+            background-color: orange;
+            display: inline-block;
+            border-radius: 5px;
+        }
+
+        /* Input styling */
+        input {
+            margin-top: 20px;
+            padding: 8px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>jQuery DOM Manipulation & Effects</h1>
+
+    <div class="box">Hello!</div>
+
+    <button id="hideBtn">Hide</button>
+    <button id="showBtn">Show</button>
+    <button id="fadeBtn">Fade Toggle</button>
+    <button id="slideBtn">Slide Toggle</button>
+    <button id="changeTextBtn">Change Text</button>
+    <button id="addElementBtn">Add New Element</button>
+
+    <br><br>
+
+    <div class="hoverEffect">Hover Over Me</div>
+
+    <br><br>
+
+    <!-- Input Field for Focus & Blur -->
+    <input type="text" id="inputField" placeholder="Click here (Focus Event)">
+
+    <div id="dynamicArea"></div>
+
+    <script>
+        $(document).ready(function(){
+
+            // Hide
+            $("#hideBtn").click(function(){
+                $(".box").hide();
+            });
+
+            // Show
+            $("#showBtn").click(function(){
+                $(".box").show();
+            });
+
+            // Fade Effect
+            $("#fadeBtn").click(function(){
+                $(".box").fadeToggle(300);
+            });
+
+            // Slide Effect
+            $("#slideBtn").click(function(){
+                $(".box").slideToggle(1000);
+            });
+
+            // DOM Manipulation - Change Text
+            $("#changeTextBtn").click(function(){
+                $(".box").text("Text Changed!");
+                $(".box").css("background-color", "purple");
+            });
+
+            // Add New Element Dynamically
+            $("#addElementBtn").click(function(){
+                $("#dynamicArea").append("<p>New Paragraph Added!</p>");
+            });
+
+            // Hover Event
+            $(".hoverEffect").hover(
+                function(){
+                    $(this).css("background-color", "red");
+                    $(this).text("Mouse Over!");
+                },
+                function(){
+                    $(this).css("background-color", "orange");
+                    $(this).text("Hover Over Me");
+                }
+            );
+
+            // Focus Event
+            $("#inputField").focus(function(){
+                $(this).css("background-color", "#d4f1f9");
+                $(this).css("border", "2px solid blue");
+            });
+
+            // Blur Event
+            $("#inputField").blur(function(){
+                $(this).css("background-color", "white");
+                $(this).css("border", "1px solid #ccc");
+            });
+
+        });
+    </script>
+
+</body>
+</html>

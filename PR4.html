@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>DOM Manipulation Demo</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background-color: #f0f0f0;
+        }
+        .box {
+            margin: 20px auto;
+            padding: 20px;
+            width: 50%;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+        }
+        button {
+            padding: 10px 15px;
+            margin: 5px;
+            border: none;
+            background: blue;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: darkblue;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>DOM Manipulation Example</h1>
+
+    <div class="box">
+        <p id="text">Hello! Click buttons to change me.</p>
+
+        <!-- Buttons -->
+        <button onclick="changeText()">Change Text</button>
+        <button onclick="changeColor()">Change Color</button>
+        <button onclick="changeStyle()">Change Style</button>
+    </div>
+
+    <script>
+        // Change text content
+        function changeText() {
+            let element = document.getElementById("text");
+            element.innerHTML = "Text has been changed!";
+        }
+
+        // Change text color
+        function changeColor() {
+            let element = document.getElementById("text");
+            element.style.color = "red";
+        }
+
+        // Change multiple styles
+        function changeStyle() {
+            let element = document.getElementById("text");
+            element.style.fontSize = "24px";
+            element.style.fontWeight = "bold";
+            element.style.backgroundColor = "yellow";
+        }
+    </script>
+
+</body>
+</html>

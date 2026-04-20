@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Management System</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background-color: #f4f4f4;
+        }
+        h1 {
+            color: #333;
+        }
+        .container {
+            background: white;
+            padding: 20px;
+            margin: 20px auto;
+            width: 60%;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+        }
+        button {
+            padding: 10px 20px;
+            background: blue;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        button:hover {
+            background: darkblue;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Student Management System</h1>
+
+    <div class="container">
+        <button onclick="displayStudents()">Show Results</button>
+        <div id="output"></div>
+    </div>
+
+    <script>
+        // Variables & Datatypes
+        let collegeName = "Government Polytechnic Pune";
+        let maxMarks = 100;
+
+        // Array of Objects
+        let students = [
+            { name: "Abhishek", marks: 85 },
+            { name: "Amit", marks: 72 },
+            { name: "Harshad", marks: 40 }
+        ];
+
+        // Function (with conditionals & operators)
+        function calculateGrade(marks) {
+            let percentage = (marks / maxMarks) * 100;
+
+            if (percentage >= 75) return "Distinction";
+            else if (percentage >= 60) return "First Class";
+            else if (percentage >= 50) return "Second Class";
+            else if (percentage >= 35) return "Pass";
+            else return "Fail";
+        }
+
+        // Function to display data
+        function displayStudents() {
+            let output = "<h3>" + collegeName + "</h3>";
+            output += "<h4>Student Results:</h4>";
+
+            // Loop
+            for (let i = 0; i < students.length; i++) {
+                let student = students[i];
+                let grade = calculateGrade(student.marks);
+
+                output += "<p>" + student.name + 
+                          " scored " + student.marks + 
+                          " marks → <b>" + grade + "</b></p>";
+            }
+
+            document.getElementById("output").innerHTML = output;
+        }
+    </script>
+
+</body>
+</html>
